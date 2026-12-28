@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07141f">
+<title>Kolkata Metro in 3D — Howrah Maidan Train | Kolmet</title>
+<meta name="description" content="Explore a 3D Kolkata Metro coach bound for Howrah Maidan. Rotate the model, move it along the track and inspect the doors, wheelsets and roof equipment.">
+<link rel="canonical" href="https://kolmet.pages.dev/train">
+<meta property="og:site_name" content="Kolmet">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kolmet.pages.dev/train">
+<meta property="og:title" content="Kolkata Metro in 3D — Howrah Maidan Train | Kolmet">
+<meta property="og:description" content="Explore a 3D Kolkata Metro coach bound for Howrah Maidan. Rotate the model, move it along the track and inspect the doors, wheelsets and roof equipment.">
+<meta property="og:image" content="https://kolmet.pages.dev/monsoon.png">
+<meta property="og:image:alt" content="Illustration of a Kolkata Metro train and Howrah Bridge at dusk">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Kolkata Metro in 3D — Howrah Maidan Train | Kolmet","description":"Explore a 3D Kolkata Metro coach bound for Howrah Maidan. Rotate the model, move it along the track and inspect the doors, wheelsets and roof equipment.","url":"https://kolmet.pages.dev/train","isPartOf":{"@type":"WebSite","@id":"https://kolmet.pages.dev/#website","url":"https://kolmet.pages.dev/","name":"Kolmet"},"inLanguage":["en","bn","hi"]}</script>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="planner.css">
+<link rel="stylesheet" href="train.css">
+<script src="lang.js"></script>
+<link rel="preload" as="image" href="monsoon.png">
+</head>
+<body data-page="train">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="ic-k" viewBox="0 0 40 36"><path fill="currentColor" stroke="none" d="M1 33L10 3H18L9 33M14 20L30 3H40L23 20L32 33H22Z"/></symbol>
+ <symbol id="ic-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></symbol>
+ <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="ic-location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="ic-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+ <symbol id="ic-rain" viewBox="0 0 24 24"><path d="M5 15a4.4 4.4 0 0 1 1-8.7A6 6 0 0 1 17.5 8a3.7 3.7 0 0 1 1.6 7M9 14l-2 5m6-5-3 8m7-8-2 5"/></symbol>
+ <symbol id="ic-right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="ic-swapArrows" viewBox="0 0 24 24"><path d="M3 8h17l-5-5m6 13H4l5 5"/></symbol>
+ <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="ic-save" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></symbol>
+ <symbol id="ic-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M9 5h8a3.5 3.5 0 1 1 0 7H7a3.5 3.5 0 1 0 0 7h8"/></symbol>
+ <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="ic-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+
+ <symbol id="ic-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="ic-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2q0-4 7-4t7 4v2M16 4q6 4 0 8m2 3q4 1 4 5"/></symbol>
+ <symbol id="ic-share" viewBox="0 0 24 24"><path d="M8 10l8-4M8 14l8 4"/><circle cx="5" cy="12" r="3"/><circle cx="18.5" cy="5" r="3"/><circle cx="18.5" cy="19" r="3"/></symbol>
+ <symbol id="ic-compass" viewBox="0 0 24 24"><path d="M3 10.5 21 3l-7.5 18-2-8.5Z"/></symbol>
+ <symbol id="ic-check" viewBox="0 0 24 24"><path d="m4 13 5 5 11-12"/></symbol>
+ <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></symbol>
+ <symbol id="ic-mapIcon" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16M15 5v16"/></symbol>
+ <symbol id="ic-expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
+ <symbol id="ic-rail" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="16" rx="3"/><path d="M5 11h14M5 6h14M8.5 14.5h.5m6 0h.5M9 18l-3 4M15 18l3 4"/></symbol>
+ <symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 2.5 3 6 6.5 1-4.7 4.6 1.1 6.5L12 17.5l-5.9 3.1 1.1-6.5-4.7-4.6 6.5-1Z"/></symbol>
+ <symbol id="ic-copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+ <symbol id="ic-link" viewBox="0 0 24 24"><path d="m10 8 4-4a5 5 0 0 1 7 7l-4 4M7 9l-4 4a5 5 0 0 0 7 7l4-4M8 16l8-8"/></symbol>
+<symbol id="ic-orbit" viewBox="0 0 24 24"><path d="M2 12a10 5 0 1 0 20 0 10 5 0 1 0-20 0M12 2a5 10 0 1 0 0 20 5 10 0 1 0 0-20"/></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.8 14.5A9.2 9.2 0 0 1 9.5 3.2 9.2 9.2 0 1 0 20.8 14.5Z"/></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="ic-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="ic-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10A8 8 0 1 1 6 17"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></symbol>
+<symbol id="ic-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6ZM14 5h4v14h-4Z"/></symbol>
+<symbol id="ic-hand" viewBox="0 0 24 24"><path d="M7 12V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v7c0 8-10 9-13 3l-3-5c-1-2 1-3 2-2l2 2"/></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24"><path d="M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1"/></symbol>
+<symbol id="ic-focus" viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></symbol>
+</svg>
+<header>
+ <div class="shell navigation">
+  <a class="brand" href="index.html"><svg class="ic" aria-hidden="true"><use href="#ic-k"/></svg>KOLMET</a>
+  <nav id="primary">
+   <a href="index.html" data-t="Home">Home</a>
+   <a href="plan.html" data-t="planner">Journey planner</a>
+   <a href="plan.html#map" data-t="network">Metro map</a>
+   <a href="times.html" data-t="times">Train times</a>
+   <a href="train.html" aria-current="page" data-t="3D train">3D train</a>
+  </nav>
+ </div>
+</header>
+<main id="experience" aria-labelledby="tripTitle">
+ <div id="sky" aria-hidden="true"></div>
+ <div id="haze" aria-hidden="true"></div>
+ <canvas id="scene" tabindex="0" aria-describedby="gesture"></canvas>
+ <canvas id="weather" aria-hidden="true"></canvas>
+ <div class="vignette"></div>
+ <div class="showTitle">
+  <div class="kicker"><i></i><span data-t="green">Green Line</span><em></em><span data-t="concept">Interactive 3D</span></div>
+  <h1 id="tripTitle" data-t="Howrah Maidan">Howrah Maidan</h1>
+  <p id="gesture"></p>
+ </div>
+ <div class="effects glass">
+   <button id="rain" data-icon="rain" aria-pressed="false"></button>
+   <button id="night" data-icon="moon" aria-pressed="false"></button>
+   <button id="inspect" data-icon="focus" aria-pressed="false" aria-controls="markers"></button>
+   <button id="full" data-icon="expand" aria-pressed="false"></button>
+ </div>
+ <div class="lenses glass">
+  <button id="zoomIn" data-icon="plus"></button>
+  <button id="zoomOut" data-icon="minus"></button>
+  <button id="reset" data-icon="reset"></button>
+ </div>
+ <div id="markers" hidden></div>
+ <div class="detailCard glass" id="feature" hidden>
+  <div class="row"><strong id="featureTitle" aria-live="polite"></strong><button id="dismiss" data-icon="close"></button></div>
+  <p id="featureCopy"></p>
+  <div class="row featureNav"><button id="previousPoint" data-icon="right"></button><span id="pointNumber"></span><button id="nextPoint" data-icon="right"></button></div>
+ </div>
+ <div id="console">
+  <div class="angles glass" role="group" id="views">
+   <button data-angle="orbit" aria-pressed="true" data-t="orbit"></button>
+   <button data-angle="front" aria-pressed="false" data-t="Front"></button>
+   <button data-angle="side" aria-pressed="false" data-t="Side"></button>
+   <button data-angle="rear" aria-pressed="false" data-t="Rear"></button>
+   <button data-angle="roof" aria-pressed="false" data-t="roof"></button>
+  </div>
+  <div class="motion">
+   <button id="play" aria-pressed="false" data-icon="play"></button>
+   <div class="scrubber">
+    <div class="row"><span data-t="motion"></span><output id="position" for="travel" aria-live="off"></output></div>
+    <input type="range" id="travel" min="0" max="1000" value="0" step="1">
+   </div>
+   <button id="speed">1×</button>
+  </div>
+ </div>
+ <div id="loading" role="status">KOLMET</div>
+ <div id="accessible" class="sr" aria-live="polite"></div>
+</main>
+<script src="app.js"></script>
+<script src="coach-parts.js"></script>
+<script src="train-renderer.js"></script>
+<script src="train.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07141f">
+<title>Kolkata Metro Route Planner, Fare Calculator &amp; Map | Kolmet</title>
+<meta name="description" content="Choose two Kolkata Metro stations to see your route, line changes, estimated fare and journey time. Follow the stops on an interactive metro map.">
+<link rel="canonical" href="https://kolmet.pages.dev/plan">
+<meta property="og:site_name" content="Kolmet">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kolmet.pages.dev/plan">
+<meta property="og:title" content="Kolkata Metro Route Planner, Fare Calculator &amp; Map | Kolmet">
+<meta property="og:description" content="Choose two Kolkata Metro stations to see your route, line changes, estimated fare and journey time. Follow the stops on an interactive metro map.">
+<meta property="og:image" content="https://kolmet.pages.dev/monsoon.png">
+<meta property="og:image:alt" content="Illustration of a Kolkata Metro train and Howrah Bridge at dusk">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Kolkata Metro Route Planner, Fare Calculator & Map | Kolmet","description":"Choose two Kolkata Metro stations to see your route, line changes, estimated fare and journey time. Follow the stops on an interactive metro map.","url":"https://kolmet.pages.dev/plan","isPartOf":{"@type":"WebSite","@id":"https://kolmet.pages.dev/#website","url":"https://kolmet.pages.dev/","name":"Kolmet"},"inLanguage":["en","bn","hi"]}</script>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="planner.css">
+<link rel="stylesheet" href="metro-map.css">
+<script src="lang.js"></script>
+<script src="routes.js"></script>
+</head>
+<body data-page="plan">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="ic-k" viewBox="0 0 40 36"><path fill="currentColor" stroke="none" d="M1 33L10 3H18L9 33M14 20L30 3H40L23 20L32 33H22Z"/></symbol>
+ <symbol id="ic-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></symbol>
+ <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="ic-location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="ic-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+ <symbol id="ic-rain" viewBox="0 0 24 24"><path d="M5 15a4.4 4.4 0 0 1 1-8.7A6 6 0 0 1 17.5 8a3.7 3.7 0 0 1 1.6 7M9 14l-2 5m6-5-3 8m7-8-2 5"/></symbol>
+ <symbol id="ic-right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="ic-swapArrows" viewBox="0 0 24 24"><path d="M3 8h17l-5-5m6 13H4l5 5"/></symbol>
+ <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="ic-save" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></symbol>
+ <symbol id="ic-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M9 5h8a3.5 3.5 0 1 1 0 7H7a3.5 3.5 0 1 0 0 7h8"/></symbol>
+ <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="ic-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+
+ <symbol id="ic-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="ic-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2q0-4 7-4t7 4v2M16 4q6 4 0 8m2 3q4 1 4 5"/></symbol>
+ <symbol id="ic-share" viewBox="0 0 24 24"><path d="M8 10l8-4M8 14l8 4"/><circle cx="5" cy="12" r="3"/><circle cx="18.5" cy="5" r="3"/><circle cx="18.5" cy="19" r="3"/></symbol>
+ <symbol id="ic-compass" viewBox="0 0 24 24"><path d="M3 10.5 21 3l-7.5 18-2-8.5Z"/></symbol>
+ <symbol id="ic-check" viewBox="0 0 24 24"><path d="m4 13 5 5 11-12"/></symbol>
+ <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></symbol>
+ <symbol id="ic-mapIcon" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16M15 5v16"/></symbol>
+ <symbol id="ic-expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
+ <symbol id="ic-rail" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="16" rx="3"/><path d="M5 11h14M5 6h14M8.5 14.5h.5m6 0h.5M9 18l-3 4M15 18l3 4"/></symbol>
+ <symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 2.5 3 6 6.5 1-4.7 4.6 1.1 6.5L12 17.5l-5.9 3.1 1.1-6.5-4.7-4.6 6.5-1Z"/></symbol>
+ <symbol id="ic-copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+ <symbol id="ic-link" viewBox="0 0 24 24"><path d="m10 8 4-4a5 5 0 0 1 7 7l-4 4M7 9l-4 4a5 5 0 0 0 7 7l4-4M8 16l8-8"/></symbol>
+</svg>
+<header>
+ <div class="shell navigation">
+  <a class="brand" href="index.html"><svg class="ic" aria-hidden="true"><use href="#ic-k"/></svg>KOLMET</a>
+  <nav id="primary">
+   <a href="index.html" data-t="Home">Home</a>
+   <a href="#plan" aria-current="page" data-t="planner">Journey planner</a>
+   <a href="#map" data-t="network">Metro map</a>
+   <a href="times.html" data-t="times">Train times</a>
+   <a href="train.html" data-t="3D train">3D train</a>
+  </nav>
+ </div>
+</header>
+<main class="shell">
+ <section id="plan" aria-labelledby="title">
+  <div class="row sectionhead">
+   <h1 id="title" data-t="planner">Journey planner</h1>
+   <button id="trips" class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-star"/></svg><span data-t="My trips"></span></button>
+  </div>
+  <div class="pickers">
+   <button class="chooser" id="choose-from" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg><span><small data-t="FROM">From</small><strong></strong></span><svg class="ic" aria-hidden="true"><use href="#ic-down"/></svg></button>
+   <button class="chooser" id="choose-to" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#ic-location"/></svg><span><small data-t="TO">To</small><strong></strong></span><svg class="ic" aria-hidden="true"><use href="#ic-down"/></svg></button>
+   <button id="swap" class="circle" data-label="Swap stations"><svg class="ic" aria-hidden="true"><use href="#ic-swapArrows"/></svg></button>
+  </div>
+  <div class="prefs">
+   <button id="when"><svg class="ic" aria-hidden="true"><use href="#ic-time"/></svg><span></span><svg class="ic" aria-hidden="true"><use href="#ic-down"/></svg></button>
+   <button id="party"><svg class="ic" aria-hidden="true"><use href="#ic-people"/></svg><span></span><svg class="ic" aria-hidden="true"><use href="#ic-down"/></svg></button>
+   <button id="mobileMap"><svg class="ic" aria-hidden="true"><use href="#ic-mapIcon"/></svg><span data-t="Map"></span></button>
+  </div>
+  <aside id="result" aria-live="polite"></aside>
+  <div id="actions">
+   <button class="primary" id="startRide"><svg class="ic" aria-hidden="true"><use href="#ic-compass"/></svg><span data-t="guide"></span></button>
+   <button id="save" class="square" data-label="Save this journey"><svg class="ic" aria-hidden="true"><use href="#ic-save"/></svg></button>
+   <button id="share" class="square" data-label="share"><svg class="ic" aria-hidden="true"><use href="#ic-share"/></svg></button>
+  </div>
+  <button class="fine" id="method"><svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg><span data-t="explain"></span></button>
+  <div data-metro-app></div>
+ </section>
+ <aside id="atlas" aria-label="Metro" hidden></aside>
+ <section class="map" id="map" aria-labelledby="mapTitle">
+  <div class="row maphead">
+   <h2 id="mapTitle"><svg class="ic" aria-hidden="true"><use href="#ic-mapIcon"/></svg><span data-t="network">Metro map</span></h2>
+   <div class="row"><button id="lookup" class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg><span data-t="search"></span></button><button id="expandMap" class="circle" data-label="full"><svg class="ic" aria-hidden="true"><use href="#ic-expand"/></svg></button></div>
+  </div>
+  <div id="mapCanvas"></div>
+  <div class="mapMobile"><button id="mapPanel" class="pill" aria-controls="atlas" aria-expanded="false"></button>
+  <button id="backRoute" class="primary"><svg class="ic" aria-hidden="true"><use href="#ic-route"/></svg><span data-t="backRoute"></span></button></div>
+ </section>
+</main>
+<footer class="shell"><span data-t="disclosure"></span><a href="https://mtp.indianrailways.gov.in/" target="_blank" rel="noopener" data-t="Metro Railway Kolkata ↗"></a></footer>
+<dialog id="search" aria-labelledby="prompt">
+ <div class="row"><h2 id="prompt"></h2><button data-close class="circle" data-label="Close search"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div>
+ <div class="input"><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg><input type="search" id="query" autofocus autocomplete="off" data-label="Search stations"></div>
+ <div id="filters"></div><div id="matches"></div>
+</dialog>
+<dialog id="library" aria-labelledby="heading">
+ <div class="row"><h2 id="heading" data-t="My trips"></h2><button data-close class="circle" data-label="Close trips"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div>
+ <p id="storage"></p><h3 data-t="Saved journeys"></h3><div id="saved"></div>
+ <div class="row"><h3 data-t="Recent journeys"></h3><button id="clear" class="small" data-t="Clear recent"></button></div><div id="recent"></div>
+</dialog>
+<dialog id="options" aria-labelledby="optionTitle">
+ <div class="row"><h2 data-t="options" id="optionTitle"></h2><button data-close class="circle" data-label="close"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div>
+ <form id="tune">
+  <label for="board" data-t="timeLabel"></label>
+  <div class="row"><input id="board" type="time" step="30"><button class="pill" id="resetTime" type="button" data-t="clear"></button></div>
+  <p data-t="wait"></p>
+  <div class="row optionrow"><label for="riders" data-t="passengers"></label>
+   <div class="counter"><button type="button" id="minus" data-label="minus">−</button><output id="riders"></output><button type="button" id="plus" data-label="plus">+</button></div>
+  </div>
+  <div id="breakdown"></div><button class="primary" data-t="apply"></button>
+ </form>
+</dialog>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="row"><h2 id="modalTitle"></h2><button data-close class="circle" data-label="close"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div>
+ <div id="modalBody"></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guidetitle">
+ <div class="row"><h2 id="guidetitle" data-t="guide"></h2><button data-close class="circle" data-label="close"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div>
+ <div id="stage" aria-live="polite"></div>
+ <div class="row"><button class="square" id="previous" data-label="previous"><svg class="ic" aria-hidden="true"><use href="#ic-right"/></svg></button><button class="primary" id="next"></button></div>
+</dialog>
+<div id="notice" role="status"></div>
+<script src="times-main.js"></script>
+<script src="times-branch.js"></script>
+<script src="times-waypoints.js"></script>
+<script src="times-ids.js"></script>
+<script src="times-engine.js"></script>
+<script src="metro-map.js"></script>
+<script src="map-lines.js"></script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

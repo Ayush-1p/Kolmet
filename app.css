@@ -1,0 +1,53 @@
+#tools,#tabs{display:flex;align-items:center;gap:8px}
+#tools select,#tools button,#installHelp button{background:#0e2435;color:white;font:14px Arial,sans-serif;border:1px solid #ffffff55;border-radius:24px;padding:10px 14px;margin:0;width:auto;cursor:pointer}
+#tools #install{color:#ffbe78;border-color:#ffb35f85}
+header>div:not(#tools,.navigation){margin-left:auto;margin-right:12px}
+body[data-page=train] header a{margin-left:auto;margin-right:10px}
+#tabs{display:none}
+[data-metro-app]:empty{display:none}
+[data-metro-app]{color:#f3f8fc;background:#102639;border:1px solid #ffffff26;border-radius:17px;display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;padding:17px 19px;min-width:0;margin:18px 0 0}
+[data-page=index] [data-metro-app]{margin:0 0 clamp(38px,5vw,74px);padding:clamp(18px,2.4vw,32px)}
+[data-metro-app] strong{font-size:17px;font-weight:650;letter-spacing:-.015em}
+[data-metro-app] p{margin:5px 0 0;color:#bed0df;font-size:14px;line-height:1.5}
+[data-metro-app] .metro-stores{display:flex;flex-wrap:wrap;gap:9px}
+[data-metro-app] .metro-stores a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;background:#081928;border-radius:11px;border:1px solid #ffae5366;color:#ffbd73;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}
+[data-metro-app] .metro-stores a:after{content:'↗';font-size:16px}
+[data-metro-app] .metro-stores a:is(:hover,:focus-visible){background:#ffb45d;color:#07131e}
+@media(max-width:380px){[data-metro-app] .metro-stores a{font-size:13px;padding:0 10px;gap:5px}}
+#installHelp{background:#102635;border:1px solid #537182;color:white;border-radius:20px;width:min(420px,90vw);padding:24px;line-height:1.6}
+#installHelp::backdrop{background:#020914cc}
+html:not(:lang(en)) :is(h1,small,label,footer,button,select,article,p,a,summary,text,input){letter-spacing:normal;font-family:"Nirmala UI",sans-serif}
+html:not(:lang(en)) h1{line-height:1.25}
+html:not(:lang(en)) [data-page=plan] h1{font-size:30px}
+html:not(:lang(en)) [data-page=plan] small{font-size:12px}
+@media(display-mode:standalone){#tools #install{display:none}}
+@media(max-width:840px){
+ :root{--dock:calc(64px + env(safe-area-inset-bottom))}
+ #tabs{display:flex;position:fixed;bottom:0;left:0;right:0;background:#081825fa;border-top:1px solid #ffffff26;padding:4px 3px env(safe-area-inset-bottom);height:var(--dock);z-index:20;gap:0}
+ #tabs a{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:4px;background:transparent;color:#c7d4dc;font:13px "Nirmala UI",Arial,sans-serif;padding:0;height:100%;border:none;text-decoration:none}
+ #tabs svg{color:inherit}
+ #tabs a[aria-current=page]{color:#ffb35f;background:#ffb35f10;border-radius:12px}
+ header{gap:5px!important}header b{font-size:15px!important;letter-spacing:1px!important;gap:4px!important}
+ header b svg{width:23px}
+ header>div:not(#tools,.navigation){margin:0}
+ #tools{gap:4px}#tools select,#tools button,header button,header #trips{font-size:12px;padding:8px 9px;min-height:38px}
+ header .model,header div.row a,body[data-page=train] header a{display:none}
+ [data-page=plan]{padding-bottom:calc(var(--dock) + 20px)}
+ [data-page=plan] header{position:sticky;top:0;z-index:5;background:#06131d}
+ [data-page=plan] main{margin-top:14px}
+ #map{scroll-margin-top:66px}
+ #viewport{height:clamp(220px,calc(100svh - var(--dock) - 234px),600px)}
+ [data-page=train] footer{gap:8px}
+ [data-page=train] footer button{padding:8px 11px}
+ #matches button{min-height:46px}
+}
+@media(max-width:380px){header b svg,[data-page=train] b span{display:none}#tools select,#tools button,header button,header #trips{padding:6px;font-size:11px}header b{font-size:13px!important}}
+@media(max-width:840px) and (orientation:portrait){
+ [data-page=plan] #trips{white-space:nowrap}
+}
+@media(max-width:365px){
+ [data-page=plan] header #trips{font-size:0;min-width:36px}
+ [data-page=plan] header #trips:before{content:'★';font-size:16px}
+}
+@media(max-width:840px){[data-page=train] footer{bottom:calc(var(--dock) + 8px);padding-top:6px}}
+@media(max-width:840px) and (orientation:landscape){[data-page=train] section{display:none}}

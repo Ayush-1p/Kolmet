@@ -1,0 +1,124 @@
+/* KOLMET • schematic only, no network dependencies */
+.km-map{position:relative;isolation:isolate;color:#fff;background:#0a1a29;font-family:"Segoe UI","Nirmala UI",Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden;min-width:0;container-type:inline-size}
+.km-map *{box-sizing:border-box}
+.km-map .km-scene{position:relative;flex:1 1 auto;min-height:0;isolation:isolate;overflow:hidden;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 48% 37%,#17395073,transparent 80%),radial-gradient(#86c2e91c .95px,transparent 1px) 0 0 / 18px 18px}
+.km-map .km-scene.is-dragging{cursor:grabbing}
+.km-map .km-view{width:100%;height:100%;display:block;position:absolute;inset:0;fill:none;stroke:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.km-map .km-desk{display:flex;position:absolute;left:14px;top:14px;padding:3px;background:#081522ee;border:1px solid #d6edff2a;border-radius:12px;box-shadow:0 4px 18px #0002;z-index:2;gap:3px}
+.km-map .km-desk button,.km-map .km-zoom button{font:600 13px/1.25 "Segoe UI","Nirmala UI",Arial,sans-serif;display:flex;align-items:center;justify-content:center;background:transparent;cursor:pointer;color:#b2c8d8;border:none;border-radius:8px;min-height:33px;padding:6px 13px;margin:0}
+.km-map .km-desk button:hover,.km-map .km-zoom button:hover{color:white;background:#203848}
+.km-map .km-desk [aria-pressed=true]{background:#283f52;color:#fff}
+.km-map button:disabled{opacity:.4;cursor:default}
+.km-map button:focus-visible,.km-map .km-scene:focus-visible{outline:2px solid #ffb357;outline-offset:-2px}
+.km-map .km-zoom{position:absolute;z-index:2;right:13px;bottom:14px;background:#0e2030f5;border:1px solid #d6edff35;border-radius:12px;padding:2px;box-shadow:0 5px 16px #0003}
+.km-map .km-zoom button{width:34px;min-height:34px;padding:0;color:#ecf5fe}
+.km-map .km-zoom button + button{margin-top:2px;position:relative}
+.km-map .km-zoom button + button:before{position:absolute;top:-1px;left:6px;right:6px;content:"";height:1px;background:#d6edff22}
+.km-map .km-zoom svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.km-map .km-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(14px,4.6cqw,34px);padding:14px 10px;border-top:1px solid #c1e1ff1a;background:#0c1e2d;color:#d2e1ec;font:500 13px/1.4 "Segoe UI","Nirmala UI",sans-serif}
+.km-map .km-legend span{display:flex;align-items:center;gap:7px}
+.km-map .km-legend span:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--color);flex:none}
+.km-map .km-view text{fill:#e0eef9;stroke:#0c2032;stroke-width:3.5;stroke-linejoin:round;paint-order:stroke;font:500 var(--font,12px) "Segoe UI","Nirmala UI",sans-serif}
+.km-map .km-view .km-stop{outline:none;cursor:pointer}
+.km-map .km-view .km-stop text.primary{font-weight:700;fill:white}
+.km-map .km-view .km-stop text.endpoint{font-weight:700;fill:#ffbe73}
+.km-map .km-view .km-stop:is(:focus-visible,:hover) .km-node{stroke:#ffb357;stroke-width:3.5;fill:white}
+.km-map .km-view .km-stop:is(:focus-visible,:hover) text{fill:#ffb357;display:block !important;opacity:1}
+.km-map .km-view .km-water{fill:#73b3d7;stroke:none;letter-spacing:2px;opacity:.55;font:italic 12px Georgia,serif;pointer-events:none}
+@container (max-width:460px){
+ .km-map .km-desk{top:10px;left:10px}
+ .km-map .km-desk button{padding:6px 10px;font-size:12px}
+ .km-map .km-zoom{bottom:8px;right:8px}
+ .km-map .km-zoom button{width:34px;min-height:34px}
+ .km-map .km-legend{font-size:12px;padding:12px 4px;gap:8px 12px}
+ .km-map .km-legend span{gap:4px}
+ .km-map .km-legend span:before{width:8px;height:8px}
+}
+/* Line controls and route callouts */
+.km-map .km-legend{gap:5px;padding:8px;flex:none;flex-wrap:nowrap}
+.km-legend button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:35px;padding:7px clamp(8px,1.8cqw,22px);font-weight:600;border-radius:10px;color:#cee0ec;border:1px solid transparent}
+.km-legend button:before{content:'';width:10px;height:10px;background:var(--color);border-radius:50%;flex:none}
+.km-legend button:is(:hover,[aria-pressed=true]){color:var(--color);border-color:color-mix(in srgb,var(--color) 38%,transparent);background:color-mix(in srgb,var(--color) 10%,transparent)}
+.km-map .km-view .km-stop .km-pin{stroke:none;font:800 12px "Segoe UI",sans-serif;fill:#06182a;pointer-events:none}
+.km-map .km-view .km-stop:hover .km-pin,.km-map .km-view .km-stop:focus-visible .km-pin{fill:#06182a}
+.km-map .km-view .km-stamp{font-weight:650}
+.km-aid{position:absolute;bottom:9px;left:12px;color:var(--accent);font:600 12px/1.4 "Segoe UI","Nirmala UI",sans-serif;padding:5px 9px;border-radius:9px;background:#081624df;pointer-events:none}
+.km-map .km-view .km-water{font-size:16px;letter-spacing:3px}
+.km-map .km-scene{background:radial-gradient(ellipse at 46% 36%,#163951aa,transparent 79%),radial-gradient(#87c9f320 .95px,transparent 1px) 0 0 / 18px 18px,#081a28}
+@container (max-width:535px){
+ .km-map .km-legend{justify-content:space-evenly;padding:5px 3px;gap:1px}
+ .km-legend button{font-size:12px;gap:4px;padding:5px 4px;min-height:38px}
+ .km-legend button:before{width:8px;height:8px}
+ .km-aid{font-size:11px;bottom:6px;left:5px}
+}
+@container (max-width:345px){.km-legend button{font-size:11px;gap:3px;padding:4px 2px}}
+/* Full network sidebar */
+.mapMobile,#atlasClose{display:none}
+.showMap #plan,.showMap footer{display:none}
+.showMap main.shell{grid-template-columns:clamp(310px,27vw,390px) minmax(0,1fr);gap:20px;max-width:1680px;padding:20px 0}
+.showMap #map,#atlas{height:calc(100dvh - var(--nav) - 40px);min-height:490px}
+.showMap:not(.expanded) #map{position:relative;top:0}
+#atlas{border-radius:20px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#416079 transparent;overscroll-behavior:contain;border:1px solid var(--hair);background:linear-gradient(165deg,#132e40,#0c1d2c 62%);padding:clamp(16px,1.6vw,24px)}
+#atlas h1{font-size:clamp(23px,1.85vw,30px)}
+#atlas .atlasSubtitle,.atlasDir,.atlasNote{color:var(--soft);font-size:14px;margin:7px 0 18px;line-height:1.45}
+.atlasCards{display:grid;gap:10px}
+.atlasCards button{background:#071a29aa;border:1px solid var(--hair);border-radius:14px;padding:13px 15px;text-align:left;display:grid;gap:6px;min-width:0}
+.atlasCards button:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,#0b1e2c)}
+.atlasCards strong,.lineName h1,.xfer button,#allLines,.stationTime{display:flex;align-items:center;gap:8px}
+.atlasCards strong{font-size:16px;color:var(--c);font-weight:650}
+.atlasCards small{font-size:13px;color:#b6ccdc}
+.atlasCards button .row:last-child{font-size:13px;color:#e4eef7}
+.atlasCards button .row:last-child svg{width:16px;color:#9db5c6}
+.xfer{margin-top:22px;display:flex;flex-wrap:wrap;gap:9px}
+.xfer h3{width:100%;font-size:15px;font-weight:600}
+.xfer button{gap:5px;border:1px solid var(--hair);font-size:13px;font-weight:600;padding:8px 11px;border-radius:18px;background:#183144}
+.xfer button:hover{border-color:var(--gold)}
+#atlasRoute{background:var(--gold);width:100%;color:#0b1724;margin-top:22px;min-height:45px}
+#allLines{font-size:14px;font-weight:600;color:#c0d5e4;min-height:32px}
+#allLines .ic{transform:rotate(180deg);width:17px}
+#allLines:hover{color:var(--gold)}
+.lineName{margin-top:9px}
+.lineName .dot{width:14px;height:14px}
+.lineName h1{color:var(--c)}
+.railInputs{display:grid;grid-template-columns:1fr 1.15fr;gap:7px;margin:12px 0}
+.railInputs select{max-width:100%;width:100%;min-width:0;border:1px solid #c8e1fb40;background:#081825;border-radius:10px;color:white;font:600 13px/1.4 "Segoe UI","Nirmala UI",sans-serif;padding:11px 5px;cursor:pointer}
+.atlasStats{font-size:14px;color:#bed2e2}
+.atlasStats b{color:white}
+.atlasBoard{width:fit-content;margin:14px 0;color:var(--gold);border-color:#ffb56955;min-height:44px}
+.atlasNote{font-size:13px;line-height:1.5;margin-bottom:8px}
+.atlasStops{display:grid}
+.atlasStops button{position:relative;text-align:left;display:flex;min-height:53px;align-items:center;gap:11px;font-weight:550;font-size:14px;padding:4px 0}
+.atlasStops button span{display:flex;align-items:center;gap:7px}
+.atlasStops button b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--c)}
+.atlasStops button>i:first-child{border:3px solid var(--c);width:13px;height:13px;background:#0e2232;border-radius:50%;z-index:1;flex:none}
+.atlasStops button:not(:first-child):before{content:'';position:absolute;height:100%;left:5px;bottom:50%;width:3px;background:var(--c)}
+.atlasStops button small{position:absolute;top:0;transform:translateY(-50%);left:24px;color:#a1bace;font-size:12px;font-weight:400}
+.scheduleRow{gap:12px;flex-wrap:wrap}
+.stationTime{color:#c6d9e8;font-weight:600;gap:5px;font-size:13px}
+.stationTime .ic{color:var(--soft)}
+.stationBoard{margin-left:auto}
+.stationBoard .ic{width:14px}
+.stationTime .ic{width:15px}
+@media(max-width:840px){
+ body.showMap #map{min-height:0}
+ .showMap #atlas{display:none}
+ .showMap #atlas.reveal{display:block;position:fixed;inset:auto 0 var(--dock);max-height:calc(100dvh - var(--dock) - var(--nav) - 65px);height:auto;min-height:0;z-index:18;border-radius:22px 22px 0 0;box-shadow:0 -25px 65px #01091497;padding:19px}
+ #atlasClose{display:flex;position:sticky;top:0;z-index:2}
+ .mapMobile{display:flex;align-items:center;gap:12px;padding:8px var(--edge) 10px;background:#0b1c2c}
+ .mapMobile #backRoute,.mapMobile #mapPanel{flex:1;width:auto;min-width:0;margin:0;min-height:42px;height:auto;font-size:14px;line-height:1.25;padding:7px;border-radius:15px}
+ .mapMobile #backRoute .ic{display:none}
+ .mapMobile #mapPanel{font-size:13px}
+ .expanded .mapMobile{display:none}
+ .atlasStops button{min-height:57px}
+}
+@media(max-height:630px) and (max-width:840px){
+ .mapMobile{padding-block:3px}
+ .mapMobile #backRoute,.mapMobile #mapPanel{min-height:35px;padding:4px}
+ .showMap #atlas.reveal{max-height:calc(100dvh - var(--dock))}
+}
+.atlasNext{display:flex;align-items:center;gap:8px;min-height:41px;font-weight:600;color:var(--gold);font-size:14px}
+.atlasNext:hover{text-decoration:underline}
+.stationDisclaimer{font-size:13px}
+#atlas>div:first-child:has(#atlasClose){position:sticky;z-index:3;top:-19px;background:#132d40;padding-block:8px;margin-top:-8px}
+@media(min-width:841px){#atlas>div:first-child:has(#atlasClose){position:static;background:none;padding:0;margin:0}}
+@media(max-width:840px){.stationTime{min-height:36px}.stationActions{padding-bottom:4px}}

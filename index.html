@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07141f">
+<meta name="google-site-verification" content="lCMJcohS9b7KzuhGXe0z85d4Uk7Bqgn9IiJzjCTP-08" />
+<title>Kolkata Metro Map, Routes, Fares &amp; Train Times | Kolmet</title>
+<meta name="description" content="Plan a Kolkata Metro trip, check train schedules and estimate your fare. Explore five lines and 55 stations in English, Bengali and Hindi.">
+<link rel="canonical" href="https://kolmet.pages.dev/">
+<meta property="og:site_name" content="Kolmet">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kolmet.pages.dev/">
+<meta property="og:title" content="Kolkata Metro Map, Routes, Fares &amp; Train Times | Kolmet">
+<meta property="og:description" content="Plan a Kolkata Metro trip, check train schedules and estimate your fare. Explore five lines and 55 stations in English, Bengali and Hindi.">
+<meta property="og:image" content="https://kolmet.pages.dev/monsoon.png">
+<meta property="og:image:alt" content="Illustration of a Kolkata Metro train and Howrah Bridge at dusk">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://kolmet.pages.dev/#website","name":"Kolmet","url":"https://kolmet.pages.dev/","description":"Plan a Kolkata Metro trip, check train schedules and estimate your fare. Explore five lines and 55 stations in English, Bengali and Hindi.","inLanguage":["en","bn","hi"]}</script>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preload" as="image" href="monsoon.png">
+<link rel="preload" as="image" href="track.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="home.css">
+<script src="lang.js"></script>
+<script src="stations.js"></script>
+</head>
+<body data-page="index">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="k" viewBox="0 0 40 36"><path fill="currentColor" stroke="none" d="M1 33L10 3H18L9 33M14 20L30 3H40L23 20L32 33H22Z"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+ <symbol id="rain" viewBox="0 0 24 24"><path d="M5 15a4.4 4.4 0 0 1 1-8.7A6 6 0 0 1 17.5 8a3.7 3.7 0 0 1 1.6 7M9 14l-2 5m6-5-3 8m7-8-2 5"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="swapArrows" viewBox="0 0 24 24"><path d="M3 8h17l-5-5m6 13H4l5 5"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></symbol>
+ <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M9 5h8a3.5 3.5 0 1 1 0 7H7a3.5 3.5 0 1 0 0 7h8"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<main>
+ <div id="approach">
+ <div class="hero">
+  <div id="backdrop" role="img" aria-label="Kolkata Metro approaching over the Hooghly">
+   <div id="world"></div>
+  </div>
+  <canvas id="drops" aria-hidden="true"></canvas>
+  <header class="wrap">
+   <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#k"/></svg>KOLMET</a>
+   <nav id="primary">
+    <a href="#approach" aria-current="page">Home</a>
+    <a href="plan.html" data-msg="planner">Journey planner</a>
+    <a href="plan.html#map" data-msg="network">Metro map</a>
+    <a href="times.html" data-msg="times">Train times</a>
+    <a href="#lines" data-msg="lines">Lines</a>
+   </nav>
+  </header>
+  <div class="wrap middle">
+   <div class="headline">
+    <div class="eyebrow"><svg><use href="#location"/></svg><span data-msg="city">Kolkata, India</span><i></i><time id="clock"></time></div>
+    <h1>Kolkata Metro<br>Made <em>Easy.</em></h1>
+    <div class="media">
+     <a href="train.html"><svg><use href="#box"/></svg><span data-msg="orbit">Explore in 3D</span></a>
+     <button type="button" id="weather"><svg><use href="#rain"/></svg><span></span></button>
+    </div>
+   </div>
+  </div>
+  <div class="wrap deck">
+   <div class="ticket">
+    <div class="title-row">
+     <h2><svg><use href="#route"/></svg><span data-msg="plan">Plan your journey</span></h2>
+     <a href="plan.html#trips"><svg><use href="#save"/></svg><span>My trips</span></a>
+    </div>
+    <form action="plan.html" id="trip">
+     <div class="pair">
+      <button class="station" type="button" id="start" aria-haspopup="dialog"><svg><use href="#target"/></svg><span><small>FROM</small><strong>Dakshineswar</strong></span><svg class="chev"><use href="#down"/></svg></button>
+      <button type="button" id="switch" aria-label="Swap stations"><svg><use href="#swapArrows"/></svg></button>
+      <button class="station" type="button" id="end" aria-haspopup="dialog"><svg><use href="#location"/></svg><span><small>TO</small><strong>Howrah Maidan</strong></span><svg class="chev"><use href="#down"/></svg></button>
+      <input type="hidden" name="from" value="Dakshineswar">
+      <input type="hidden" name="to" value="Howrah Maidan">
+     </div>
+     <button class="cta" type="submit"><span data-msg="find">Find route</span><svg><use href="#right"/></svg></button>
+    </form>
+   </div>
+   <a class="scroll" href="#lines"><svg><use href="#down"/></svg><span data-msg="scroll">Explore the lines</span></a>
+  </div>
+ </div>
+ </div>
+ <section class="wrap" id="lines">
+  <div class="section-top">
+   <div><div class="eyebrow" data-msg="numbers">5 lines · 55 stations</div><h2 data-msg="explore">Explore the network</h2></div>
+   <a href="plan.html#map"><span data-msg="fullMap">Open full map</span><svg><use href="#right"/></svg></a>
+  </div>
+  <div class="explorer">
+   <div id="list"></div>
+   <div class="diagram">
+    <div class="detail" aria-live="polite"><strong></strong><button type="button" id="showStops" aria-haspopup="dialog"></button></div>
+    <svg id="network" viewBox="0 0 620 416" role="img" aria-label="Schematic metro map"></svg>
+    <div class="line-shortcuts">
+     <a id="lineMap" href="plan.html?line=Blue#map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16M15 5v16"/></svg><span data-msg="viewLine">View on map</span></a>
+     <a id="lineTimes" href="times.html?line=Blue"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><span data-msg="times">Train times</span></a>
+    </div>
+    <div class="diagram-links"><span data-msg="schematic">Schematic · Not to scale</span><a id="lineJourney"><span data-msg="route">Plan this route</span><svg><use href="#right"/></svg></a></div>
+   </div>
+  </div>
+ </section>
+ <div class="wrap"><div data-metro-app></div></div>
+ <section class="wrap trips-guide" aria-labelledby="guide-title">
+  <div class="eyebrow" data-msg="guideLabel">Route guide</div>
+  <h2 id="guide-title" data-msg="guideTitle">Kolkata Metro routes and interchanges</h2>
+  <p class="guideIntro" data-msg="guideIntro">Choose a journey to see its stations, estimated fare and travel time in Kolmet’s route planner.</p>
+  <div class="guideList">
+   <article>
+    <div class="routeStripes" aria-hidden="true"><i class="gGreen"></i></div>
+    <h3><a href="plan.html?from=Howrah&amp;to=Sealdah" data-msg="railTrip">Howrah to Sealdah</a></h3>
+    <p data-msg="railDirections">For Howrah railway station, use Howrah Metro, one stop from Howrah Maidan. Take the Green Line towards Salt Lake Sector V. Sealdah is the third stop, after Mahakaran and Esplanade.</p>
+   </article>
+   <article>
+    <div class="routeStripes" aria-hidden="true"><i class="gYellow"></i><i class="gBlue"></i></div>
+    <h3><a href="plan.html?from=Jai+Hind+Biman+Bandar&amp;to=Park+Street" data-msg="airportTrip">Kolkata Airport to Park Street</a></h3>
+    <p data-msg="airportDirections">Start at Jai Hind Biman Bandar on the Yellow Line. Change at Noapara to a southbound Blue Line train. Park Street is the stop after Esplanade.</p>
+   </article>
+   <article>
+    <div class="routeStripes" aria-hidden="true"><i class="gBlue"></i><i class="gGreen"></i></div>
+    <h3><a href="plan.html?from=Dakshineswar&amp;to=Howrah+Maidan" data-msg="riverTrip">Dakshineswar to Howrah Maidan</a></h3>
+    <p data-msg="riverDirections">Take the Blue Line to Esplanade, then follow signs for the Green Line towards Howrah Maidan. Stay on the train past Howrah and get off at the last stop.</p>
+   </article>
+  </div>
+  <div class="guideMore">
+   <a href="plan.html#map" data-msg="guideMap">Kolkata Metro map</a>
+   <a href="times.html" data-msg="guideTimes">Train times and schedules</a>
+  </div>
+ </section>
+</main>
+<footer class="wrap">
+ <a class="brand" href="#approach"><svg><use href="#k"/></svg>KOLMET</a>
+ <p data-msg="disclaimer">Independent metro guide · December 2026 network</p>
+ <button id="about" type="button">About Kolmet</button>
+</footer>
+<dialog id="chooser" aria-labelledby="chooseTitle">
+ <div class="title-row"><h2 id="chooseTitle"></h2><button type="button" aria-label="Close search" data-close><svg><use href="#close"/></svg></button></div>
+ <div class="input"><svg><use href="#search"/></svg><input type="search" autofocus id="query" aria-label="Search stations" autocomplete="off" placeholder="Station, airport or area"></div>
+ <div id="filters"></div>
+ <div id="matches"></div>
+</dialog>
+<dialog id="stops" aria-labelledby="lineTitle">
+ <div class="title-row"><h2 id="lineTitle"></h2><button type="button" data-close aria-label="Close"><svg><use href="#close"/></svg></button></div>
+ <div id="stopList"></div>
+</dialog>
+<dialog id="info">
+ <div class="title-row"><h2>About Kolmet</h2><button type="button" data-close aria-label="Close"><svg><use href="#close"/></svg></button></div>
+ <p data-msg="guide"></p>
+ <p data-msg="art"></p>
+ <a href="https://mtp.indianrailways.gov.in/" target="_blank" rel="noopener noreferrer">Metro Railway Kolkata ↗</a>
+</dialog>
+<script src="home.js"></script>
+<script src="app.js"></script>
+</body></html>
